@@ -65,7 +65,7 @@
             group = "ci";
             shell = pkgs.bash;
             openssh.authorizedKeys.keys = [
-              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK0Hxin6yFG4qzajX2UVJ1ywyAbUPLibVOC9pXwa14XD jtremesay@nemo"
+              "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC49Ie9wk3QQjL5K6F9H+bi4mbxVNyy2iL7ldPi8Yk9drm/dRbgsrIY2GpOXatdNEiazKgeQLmCbczUf1zEVK03Bo7S6Edlp7v/hQZKBOwfFwxMg+i23biq0TiO06yemTSQxEgEYvw+FFAX05h8E8c4ljlM04y1yn9SHceeFr07IOKLWlyVE8jzyDUSVoGg54OISDWLesbwQnHgO8mwpRtV9yUVAbmYq2PQcfJyfU0wjHoiZEAj6DwIfzRpc8zhEtI9ThxP9TA4i81qFjRT6vgQPcv6uVoFeMQUcBpVnf36krQnYSa1tRQa7PFxfgShU3bf4Ac0+hE76Jr0vIL6n1L1RyBohbl4ZzdghtEa3WUr/Nb98/uA437ks6p+i45DwHQRLlxmZINGX7dGd1TLZI8QTVQNoArLgtIAqofgpIapyawucdXK3/xK8wmZinbN8q4A2wW9QJFPnkTJdO4DvMokW9ts2/Zu0lG1c13yjkYOaCmp1boaC+ic6xVn1I4ivVE= alix@ci"
             ];
           };
           groups.ci = { };
