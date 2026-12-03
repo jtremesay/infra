@@ -41,6 +41,8 @@
         hostname = "u456662.your-storagebox.de";
         user = "u456662";
         port = 23;
+        identityFile = "/root/.ssh/id_ed25519_sway";
+        identitiesOnly = true;
       };
     };
   };
