@@ -53,7 +53,24 @@ in
         };
     };
 
-    slaanesh.caddy.reverseProxies."${cfg.host}" = "${config.containers.matrix.localAddress}:6167";
+    networking = {
+      firewall.allowedTCPPorts = [ 8448 ];
+      nat.forwardPorts = [
+        {
+          sourcePort = 8448;
+          proto = "tcp";
+          destination = "${config.containers.caddy.localAddress}:8448";
+        }
+        {
+          sourcePort = 8448;
+          proto = "tcp";
+          destination = "[${config.containers.caddy.localAddress6}]:8448";
+        }
+      ];
+    };
+    containers.caddy.config.networking.firewall.allowedTCPPorts = [ 8448 ];
 
+    slaanesh.caddy.reverseProxies."${cfg.host}" = "${config.containers.matrix.localAddress}:6167";
+    slaanesh.caddy.reverseProxies."${cfg.host}:8448" = "${config.containers.matrix.localAddress}:6167";
   };
 }
