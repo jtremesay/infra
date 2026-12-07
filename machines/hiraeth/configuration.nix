@@ -17,6 +17,7 @@
     ./modules/freshrss.nix
     ./modules/headscale.nix
     ./modules/mirrors
+    ./modules/matrix.nix
     ./modules/mattermost.nix
     ./modules/nextcloud.nix
     ./modules/rssbridge.nix
@@ -60,6 +61,10 @@
 
     headscale = {
       localAddress = "192.168.100.3";
+    };
+
+    matrix = {
+      localAddress = "192.168.100.11";
     };
 
     mattermost = {
