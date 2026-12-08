@@ -22,6 +22,10 @@ m_hiraeth: Hiraeth (NixOS) {
       shape: cylinder
     }
 
+    s_sshd: SSHD {
+      shape: oval
+    }
+
     podman: Podman {
       co_alix_web: Camille Web (OCI) {
         shape: parallelogram
@@ -45,6 +49,12 @@ m_hiraeth: Hiraeth (NixOS) {
 
   cn_headscale: Headscale (nspawn) {
     s_headscale: Headscale {
+      shape: oval
+    }
+  }
+
+  cn_matrix: Matrix (nspawn) {
+    s_continuwuity: Continuwuity {
       shape: oval
     }
   }
@@ -94,6 +104,14 @@ m_hiraeth: Hiraeth (NixOS) {
   s_borgmatic: Borgmatic {
     shape: oval
   }
+
+  s_sshd: SSHD {
+    shape: oval
+  }
+
+  s_tailscale: Tailscale {
+    shape: oval
+  }
 }
 
 ovh: OVH DNS {
@@ -107,6 +125,7 @@ m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_alix.podman.co_alix_web: alix.jtremes
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_freshrs.s_freshrs: rss.jtremesay.eu
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_headscale.s_headscale: headscale.jtremesay.eu
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_mattermost.s_mattermost: mattermost.jtremesay.eu
+m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_matrix.s_continuwuity: matrix.jtremesay.eu
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_mirrors.s_caddy: mirrors.jtremesay.eu
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_nextcloud.s_nextcloud: cloud.jtremesay.eu
 m_hiraeth.cn_caddy.s_caddy -> m_hiraeth.cn_rssbridge.s_rssbridge: rss.jtremesay.eu
