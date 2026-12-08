@@ -55,6 +55,19 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
     };
+
+    # Override to remove ed25519 key and only use RSA and mldsa44-ed25519 keys
+    hostKeys = [
+      {
+        bits = 4096;
+        path = "/etc/ssh/ssh_host_rsa_key";
+        type = "rsa";
+      }
+      {
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+        type = "mldsa44-ed25519";
+      }
+    ];
   };
   networking.firewall.allowedTCPPorts = [
     22 # SSH
