@@ -86,5 +86,6 @@
   # Sops
   sops = {
     defaultSopsFile = ../secrets/default.yaml;
+    age.keyFile = "/var/lib/sops/keys.txt";
   };
 }

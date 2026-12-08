@@ -17,7 +17,7 @@ $ nix flake update
 Enter in the development environment:
 
 ```shell
-$ nix develop
+$ nix develop --command fish
 ```
 
 Run the checks:
@@ -55,6 +55,29 @@ E.g:
 # public key: age123456...
 AGE-SECRET-KEY-123456...
 ```
+
+### Generate server key
+
+Generate the key with:
+```shell
+$ age-keygen -pq 
+```
+
+Put the private key on the server:
+
+```shell
+# mkdir -p /var/lib/sops
+# nvim /var/lib/sops/keys.txt
+# chmod 600 /var/lib/sops/keys.txt
+```
+
+Add the public key in `.sops.yaml` and update all your secrets files
+
+```
+$ nvim .sops.yaml
+$ sops updatekeys secrets/*.yaml machines/*/secrets/*.yaml
+```
+
 
 ### Generate server public key
 
