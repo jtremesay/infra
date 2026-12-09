@@ -20,6 +20,7 @@
     ./modules/matrix.nix
     ./modules/mattermost.nix
     ./modules/nextcloud.nix
+    ./modules/openwebui.nix
     ./modules/rssbridge.nix
     ./modules/vaultwarden.nix
   ];
@@ -77,6 +78,10 @@
 
     mirrors = {
       localAddress = "192.168.100.4";
+    };
+
+    openwebui = {
+      localAddress = "192.168.100.12";
     };
 
     rssbridge = {
